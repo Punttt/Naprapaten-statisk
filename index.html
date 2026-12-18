@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Naprapaten – Legitimerade naprapater i Stockholm</title>
+    <meta name="description" content="Legitimerade naprapater för rygg, nacke och idrottsskador. Naprapati, massage och rehabilitering på fyra kliniker i Stockholm.">
+
+    <!-- Favicon och appikoner -->
+    <link rel="icon" href="images/favicon.ico" sizes="any">
+    <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="manifest" href="images/site.webmanifest">
+    <meta name="theme-color" content="#1E5248">
+
+    <!-- Stilmall och skript -->
+    <link rel="stylesheet" href="css/styles.css">
+    <script src="js/main.js" defer></script>
+</head>
+<body>
+    <!-- ===== Header ===== -->
+    <header>
+        <div class="container">
+            <a href="index.html" class="logo">
+                <img src="images/naprapaten-logo.svg" alt="Naprapaten – till startsidan" width="160" height="34">
+            </a>
+            <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Öppna meny">☰</button>
+            <nav id="main-nav" aria-label="Huvudmeny">
+                <ul>
+                    <li><a href="pages/behandlingar.html">Behandlingar</a></li>
+                    <li><a href="pages/nyheter.html">Nyheter</a></li>
+                    <li><a href="pages/priser.html">Priser</a></li>
+                    <li><a href="pages/om-oss.html">Om oss</a></li>
+                </ul>
+            </nav>
+            <!-- Extern länk till bokningssystemet (byts mot riktig adress) -->
+            <a href="#" class="btn btn--small">Boka tid</a>
+        </div>
+    </header>
+
+    <main id="main">
+        <!-- ===== Hero ===== -->
+        <section class="hero">
+            <img src="images/hero.avif" alt="" width="1600" height="900">
+            <div class="container">
+                <div class="hero__content">
+                    <h1>Bli av med smärtan. <span class="hero__highlight">Kom tillbaka till rörelsen.</span></h1>
+                    <div class="hero__text">
+                        <p>Legitimerade naprapater för rygg, nacke och idrottsskador. Naprapati, massage och rehabilitering på fyra kliniker i Stockholm.</p>
+                        <div class="btn-group">
+                            <a href="#" class="btn btn--light">Boka tid online</a>
+                            <a href="pages/behandlingar.html" class="btn btn--outline">Se behandlingar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Behandlingar (urval från CPT Behandling) ===== -->
+        <section class="section" aria-labelledby="behandlingar-rubrik">
+            <div class="container">
+                <div class="section__header">
+                    <div>
+                        <h2 id="behandlingar-rubrik">Behandlingar</h2>
+                        <p class="intro">Vi utgår från dina besvär och kombinerar metoder som ger effekt – för akut smärta såväl som långvariga problem.</p>
+                    </div>
+                    <a href="pages/behandlingar.html" class="link-arrow">Alla behandlingar</a>
+                </div>
+
+                <div class="treatment-grid">
+                    <article class="treatment-card">
+                        <img src="images/naprapati.avif" alt="" width="800" height="600">
+                        <div class="treatment-card__body">
+                            <h3>Naprapati</h3>
+                            <p>Ledmobilisering, manipulation och mjukdelsbehandling vid ryggont, nackspärr och löparknä.</p>
+                            <a href="pages/behandling.html">Läs mer<span class="visually-hidden"> om naprapati</span></a>
+                        </div>
+                    </article>
+                    <article class="treatment-card">
+                        <img src="images/massage.avif" alt="" width="800" height="600">
+                        <div class="treatment-card__body">
+                            <h3>Massage</h3>
+                            <p>Klinisk massage som löser triggerpunkter, spänningar och stressrelaterade besvär.</p>
+                            <a href="pages/behandling.html">Läs mer<span class="visually-hidden"> om massage</span></a>
+                        </div>
+                    </article>
+                    <article class="treatment-card">
+                        <img src="images/dry-needling.avif" alt="" width="800" height="600">
+                        <div class="treatment-card__body">
+                            <h3>Dry needling</h3>
+                            <p>Tunna nålar i spända muskler minskar smärta och ökar rörligheten.</p>
+                            <a href="pages/behandling.html">Läs mer<span class="visually-hidden"> om dry needling</span></a>
+                        </div>
+                    </article>
+                    <article class="treatment-card">
+                        <img src="images/laser.avif" alt="" width="800" height="600">
+                        <div class="treatment-card__body">
+                            <h3>Medicinsk laser</h3>
+                            <p>Skonsam behandling som dämpar inflammation och påskyndar läkning.</p>
+                            <a href="pages/behandling.html">Läs mer<span class="visually-hidden"> om medicinsk laser</span></a>
+                        </div>
+                    </article>
+                    <article class="treatment-card">
+                        <img src="images/rehabilitering.avif" alt="" width="800" height="600">
+                        <div class="treatment-card__body">
+                            <h3>Rehabilitering</h3>
+                            <p>Ett tydligt träningsprogram som stärker kroppen och förebygger nya skador.</p>
+                            <a href="pages/behandling.html">Läs mer<span class="visually-hidden"> om rehabilitering</span></a>
+                        </div>
+                    </article>
+                    <article class="treatment-card">
+                        <img src="images/stotvag.avif" alt="" width="800" height="600">
+                        <div class="treatment-card__body">
+                            <h3>Stötvågsbehandling</h3>
+                            <p>Effektiv vid långvariga besvär som hälsporre och tennisarmbåge.</p>
+                            <a href="pages/behandling.html">Läs mer<span class="visually-hidden"> om stötvågsbehandling</span></a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Kliniker ===== -->
+        <section class="section" aria-labelledby="kliniker-rubrik">
+            <div class="container split split--wide-right">
+                <div>
+                    <h2 id="kliniker-rubrik">Fyra kliniker i Stockholm</h2>
+                    <p class="intro">Välj den klinik som ligger närmast jobbet eller hemmet. Vi har öppet kvällar och helger så att du hinner få hjälp.</p>
+                </div>
+                <ul class="clinic-list">
+                    <li>
+                        <a href="pages/kontakt.html">
+                            <span><strong>Stockholm City</strong> Lindbacksgatan 14</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pages/kontakt.html">
+                            <span><strong>Kungsholmen</strong> Ekdalsgatan 22</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pages/kontakt.html">
+                            <span><strong>Sundbyberg</strong> Björkhagsvägen 5</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="pages/kontakt.html">
+                            <span><strong>Solna Centrum</strong> Granlundsplan 3</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== Priser (kortversion) ===== -->
+        <section class="section section--soft" aria-labelledby="priser-rubrik">
+            <div class="container split split--wide-right">
+                <div>
+                    <h2 id="priser-rubrik">Priser</h2>
+                    <p class="intro">Tydliga priser utan överraskningar. Du betalar på plats och får kvitto direkt.</p>
+                </div>
+                <ul class="price-list">
+                    <li>
+                        <span><strong>Naprapatbehandling</strong> Undersökning och behandling</span>
+                        <span class="price">840 kr</span>
+                    </li>
+                    <li>
+                        <span><strong>Student och pensionär</strong> Mot uppvisande av giltigt intyg</span>
+                        <span class="price">695 kr</span>
+                    </li>
+                    <li>
+                        <span><strong>Friskvårdsbehandling</strong> Betalas med friskvårdsbidrag, t.ex. via Epassi</span>
+                        <span class="price">950 kr</span>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== Aktuellt / puffar (inlägg markerade "Lyft på startsidan") ===== -->
+        <section class="section section--light" aria-labelledby="nyheter-rubrik">
+            <div class="container">
+                <div class="section__header">
+                    <h2 id="nyheter-rubrik">Senaste nytt</h2>
+                    <a href="pages/nyheter.html" class="link-arrow">Alla nyheter</a>
+                </div>
+                <div class="grid">
+                    <article class="card">
+                        <img src="images/image-example.jpg" alt="" width="800" height="500">
+                        <div class="card__body">
+                            <p class="meta"><time datetime="2026-12-10">10 december 2026</time> · Råd</p>
+                            <h3>Fem övningar för en stel nacke</h3>
+                            <p>Enkla rörelser du kan göra vid skrivbordet för att minska spänningar i nacke och axlar.</p>
+                            <a href="pages/nyhet.html">Läs artikeln</a>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/image-example.jpg" alt="" width="800" height="500">
+                        <div class="card__body">
+                            <p class="meta"><time datetime="2026-11-27">27 november 2026</time> · Löpning</p>
+                            <h3>Så förebygger du löparknä</h3>
+                            <p>Vanliga orsaker till smärta på knäts utsida och vad du kan göra innan det blir en skada.</p>
+                            <a href="pages/nyhet.html">Läs artikeln</a>
+                        </div>
+                    </article>
+                    <article class="card">
+                        <img src="images/image-example.jpg" alt="" width="800" height="500">
+                        <div class="card__body">
+                            <p class="meta"><time datetime="2026-11-12">12 november 2026</time> · Behandling</p>
+                            <h3>Vad händer vid ett första besök?</h3>
+                            <p>Från samtal och undersökning till behandling och hemövningar – så går ett besök till.</p>
+                            <a href="pages/nyhet.html">Läs artikeln</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Vanliga frågor (details/summary = tillgängligt utan JS) ===== -->
+        <section class="section" aria-labelledby="faq-rubrik">
+            <div class="container-md">
+                <h2 id="faq-rubrik">Vanliga frågor</h2>
+                <div class="faq">
+                    <details>
+                        <summary>Behöver jag remiss?</summary>
+                        <p>Nej. Du bokar tid direkt hos oss, utan remiss från läkare.</p>
+                    </details>
+                    <details>
+                        <summary>Kan jag använda mitt friskvårdsbidrag?</summary>
+                        <p>Ja. Vi tar emot betalning via portaler som Epassi. Du kan också få ett kvitto att lämna till din arbetsgivare.</p>
+                    </details>
+                    <details>
+                        <summary>Samarbetar ni med försäkringsbolag?</summary>
+                        <p>Ja, vi samarbetar med de stora försäkringsbolagen. Kontakta ditt bolag för ett ärendenummer innan besöket.</p>
+                    </details>
+                    <details>
+                        <summary>Vad är skillnaden mellan naprapat och kiropraktor?</summary>
+                        <p>Båda behandlar leder, men en naprapat arbetar mer med muskler och mjukdelar och kombinerar behandlingen med träning.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== CTA ===== -->
+        <section class="cta" aria-labelledby="cta-rubrik">
+            <div class="container-md">
+                <h2 id="cta-rubrik">Redo att må bättre?</h2>
+                <p>Boka en tid online på under en minut, eller ring oss så hjälper vi dig att hitta rätt behandling.</p>
+                <div class="btn-group">
+                    <a href="#" class="btn">Boka tid online</a>
+                    <a href="tel:+46846500420" class="btn btn--outline-dark">Ring 08-465 004 20</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Sidfot ===== -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <img class="footer-logo" src="images/naprapaten-logo-vit.svg" alt="Naprapaten" width="160" height="34">
+                    <p>Legitimerade naprapater i Stockholm City, Kungsholmen, Sundbyberg och Solna.</p>
+                </div>
+                <nav aria-label="Behandlingar">
+                    <h2>Behandlingar</h2>
+                    <ul>
+                        <li><a href="pages/behandling.html">Naprapati</a></li>
+                        <li><a href="pages/behandling.html">Massage</a></li>
+                        <li><a href="pages/behandling.html">Dry needling</a></li>
+                        <li><a href="pages/behandling.html">Medicinsk laser</a></li>
+                        <li><a href="pages/behandling.html">Stötvågsbehandling</a></li>
+                        <li><a href="pages/behandling.html">Rehabilitering</a></li>
+                    </ul>
+                </nav>
+                <div>
+                    <h2>Kliniker</h2>
+                    <ul>
+                        <li>Stockholm City</li>
+                        <li>Kungsholmen</li>
+                        <li>Sundbyberg</li>
+                        <li>Solna Centrum</li>
+                    </ul>
+                </div>
+                <div>
+                    <h2>Kontakt</h2>
+                    <ul>
+                        <li><a href="tel:+46846500420">08-465 004 20</a></li>
+                        <li><a href="mailto:kontakt@naprapaten.se">kontakt@naprapaten.se</a></li>
+                    </ul>
+                    <ul class="footer-social">
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Facebook</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Naprapaten</p>
+                <ul>
+                    <li><a href="pages/integritetspolicy.html">Integritetspolicy</a></li>
+                    <li><a href="pages/anvandarvillkor.html">Användarvillkor</a></li>
+                    <li><a href="pages/tillganglighet.html">Tillgänglighetsredogörelse</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

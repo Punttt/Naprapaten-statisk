@@ -1,0 +1,921 @@
+/* ==========================================================================
+   Naprapaten – styles.css
+   1. Variabler  2. Bas  3. Layout  4. Knappar  5. Header och meny
+   6. Hero  7. Kort  8. Formulär  9. Footer  10. Responsivt
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600&display=swap");
+
+/* 1. Variabler
+   ========================================================================== */
+:root {
+    --color-accent: #1e5248;       /* Skogsgrön – knappar och länkar */
+    --color-accent-soft: #e3ece7;  /* Salvia – ytor och hover */
+    --color-dark: #143a33;         /* Djupgrön – hover, CTA, footer */
+    --color-text: #16211f;         /* Bläck – brödtext och rubriker */
+    --color-muted: #4b5753;        /* Grafit – sekundär text */
+    --color-bg-light: #f6f4ef;     /* Sand – sidbakgrund */
+    --color-border: #d5dbd6;       /* Linje – avdelare och kantlinjer */
+    --color-white: #ffffff;
+    --color-mint: #9fc4b4;         /* Accent på mörk bakgrund */
+    --color-focus: #a9532f;        /* Lera – fokusring */
+
+    --font-heading: "Inter", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+
+    --radius: 20px;
+    --space: 96px;
+}
+
+/* 2. Bas
+   ========================================================================== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+a {
+    color: var(--color-accent);
+}
+
+a:hover {
+    color: var(--color-dark);
+}
+
+/* Tydlig fokusring för tangentbordsnavigering (WCAG) */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+body {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    color: var(--color-text);
+    background-color: var(--color-bg-light);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+ul {
+    list-style: none;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--color-text);
+}
+
+h1 {
+    font-size: clamp(2.6rem, 6vw, 4rem);
+    letter-spacing: -0.03em;
+}
+
+h2 {
+    font-size: clamp(1.9rem, 4vw, 2.5rem);
+    margin-bottom: 16px;
+}
+
+h3 {
+    font-size: 1.375rem;
+    margin-bottom: 8px;
+}
+
+time {
+    font-size: 0.875rem;
+    font-style: normal;
+    color: var(--color-muted);
+}
+
+/* Liten etikett ovanför rubriker */
+.eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+}
+
+/* Text som bara läses av skärmläsare */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* "Hoppa till innehållet" – syns först när den får fokus */
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 16px;
+    z-index: 100;
+    padding: 12px 20px;
+    color: var(--color-white);
+    background-color: var(--color-accent);
+    border-radius: 999px;
+}
+
+.skip-link:focus {
+    top: 16px;
+}
+
+/* 3. Layout
+   ========================================================================== */
+.container {
+    max-width: 1264px;
+    margin-inline: auto;
+    padding-inline: 32px;
+}
+.container-md {
+    max-width: 784px;
+    margin-inline: auto;
+    padding-inline: 32px;
+}
+
+.section {
+    padding-block: var(--space);
+}
+
+.section--light {
+    background-color: var(--color-white);
+    border-block: 1px solid var(--color-border);
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+}
+
+/* Staplar innehåll i en kolumn med jämnt avstånd */
+.stack {
+    display: grid;
+    gap: 24px;
+}
+
+.section .intro,
+.section h1,
+.section h2,
+.section .eyebrow{
+    text-align: left;
+}
+
+/* Rubriker inne i kort (t.ex. artikeltext) ska vara vänsterställda */
+.section .card h2 {
+    text-align: left;
+}
+.section .btn {
+    display: block;
+    width: fit-content;
+    margin: 2rem 0 0;
+}
+
+
+/* Två kolumner, t.ex. text + bild eller innehåll + sidebar */
+.split {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 80px;
+    align-items: start;
+}
+
+/* Två spalter för textsidor: innehåll till vänster (70 %), sidopanel till höger (30 %) */
+.grid-aside {
+    display: grid;
+    grid-template-columns: 7fr 3fr;
+    gap: 80px;
+    align-items: start;
+}
+
+/* Sidopanel – innehållsförteckning som följer med vid scroll */
+.aside-panel {
+    position: sticky;
+    top: 104px; /* headerns höjd (80px) + luft */
+}
+
+.aside-panel h3 {
+    margin-bottom: 12px;
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+}
+
+.aside-panel li {
+    border-bottom: 0;
+}
+
+.aside-panel li:last-child {
+    border-bottom: 0;
+}
+
+.aside-panel a {
+    display: block;
+    padding: 10px 0 10px 16px;
+    font-weight: 400;
+    color: var(--color-muted);
+    text-decoration: none;
+    border-left: 2px solid var(--color-border);
+}
+
+.aside-panel a:hover {
+    background-color: transparent;
+    color: var(--color-dark);
+    border-left-color: var(--color-accent);
+}
+
+/* 4. Knappar
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 16px 32px;
+    font-family: var(--font-heading);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--color-white);
+    background-color: var(--color-accent);
+    border: 1.5px solid var(--color-accent);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--color-dark);
+    border-color: var(--color-dark);
+    color: var(--color-white);
+}
+
+/* Konturknapp för mörk bakgrund */
+.btn--outline {
+    color: var(--color-white);
+    background-color: transparent;
+    border-color: var(--color-white);
+}
+
+.btn--outline:hover {
+    color: var(--color-white);
+    background-color: rgba(255, 255, 255, 0.14);
+    border-color: var(--color-white);
+}
+
+/* Vit knapp för mörk bakgrund (t.ex. hero) */
+.btn--light {
+    color: var(--color-dark);
+    background-color: var(--color-white);
+    border-color: var(--color-white);
+}
+
+.btn--light:hover {
+    color: var(--color-dark);
+    background-color: var(--color-accent-soft);
+    border-color: var(--color-accent-soft);
+}
+
+/* Konturknapp för ljus bakgrund */
+.btn--outline-dark {
+    color: var(--color-text);
+    background-color: transparent;
+    border-color: var(--color-text);
+}
+
+.btn--outline-dark:hover {
+    color: var(--color-white);
+    background-color: var(--color-dark);
+    border-color: var(--color-dark);
+}
+
+/* Knappar bredvid varandra, radbryts på smala skärmar */
+.btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* 5. Header och meny
+   Menyn stylas via id på nav-elementet, inte på ul/li/a.
+   ========================================================================== */
+body > header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--color-bg-light);
+    border-bottom: 1px solid var(--color-border);
+}
+
+body > header .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 80px;
+}
+
+body > header img {
+    width: auto;
+    height: 34px;
+}
+
+#main-nav ul {
+    display: flex;
+    gap: 28px;
+}
+
+#main-nav a {
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+}
+
+#main-nav a:hover,
+#main-nav a[aria-current="page"],
+#main-nav .current-menu-item a {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+}
+
+.nav-toggle {
+    display: none;
+    width: 44px;
+    height: 44px;
+    font-size: 1.5rem;
+    color: var(--color-text);
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    cursor: pointer;
+}
+
+/* 6. Hero
+   ========================================================================== */
+.hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-start;
+    position: relative;
+    isolation: isolate;
+    min-height: 640px;
+    padding-block: 160px 64px;
+    color: var(--color-white);
+    background-color: var(--color-dark); /* syns om bilden saknas */
+}
+
+.hero .container {
+    width: 100%;
+}
+
+.hero > img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Mörkgrön ton över bilden så att vit text klarar kontrastkravet */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: rgba(20, 58, 51, 0.74);
+}
+
+.hero h1 {
+    max-width: 760px;
+    font-size: clamp(2.6rem, 7vw, 5.25rem);
+    line-height: 1;
+    letter-spacing: -0.035em;
+    color: var(--color-white);
+}
+
+.hero p {
+    max-width: 410px;
+    margin-block: 24px 24px;
+    color: #e6eeea;
+}
+
+.hero .eyebrow {
+    color: var(--color-mint);
+}
+
+/* Uppmaning – avslutande sektion med centrerad text och knappar
+   ========================================================================== */
+.cta {
+    padding-block: var(--space);
+    text-align: center;
+    background-color: var(--color-white);
+}
+
+.cta h2 {
+    margin-bottom: 16px;
+}
+
+.cta p {
+    max-width: 520px;
+    margin: 0 auto 32px;
+    font-size: 1rem;
+    color: var(--color-muted);
+}
+
+.cta .btn-group {
+    justify-content: center;
+}
+
+/* Sektion med Salvia-bakgrund (t.ex. priser) */
+.section--soft {
+    background-color: var(--color-accent-soft);
+}
+
+/* Split där högerkolumnen är bredare (text vänster, innehåll höger) */
+.split--wide-right {
+    grid-template-columns: 1fr 1.4fr;
+    gap: 64px;
+}
+
+/* Ingress under rubriker */
+.intro {
+    max-width: 420px;
+    font-size: 1rem;
+    color: var(--color-muted);
+}
+
+/* Kliniker – 2×2 kort med pil
+   ========================================================================== */
+.clinic-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+.clinic-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+    text-decoration: none;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+}
+
+.clinic-list strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.clinic-list a:hover {
+    border-color: var(--color-accent);
+}
+
+.clinic-list a:hover /* Prislista – vitt kort med avdelare
+   ========================================================================== */
+.price-list {
+    padding: 8px 32px;
+    background-color: var(--color-white);
+    border-radius: var(--radius);
+}
+
+.price-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding-block: 24px;
+    font-size: 0.875rem;
+    color: var(--color-muted);
+}
+
+.price-list li + li {
+    border-top: 1px solid var(--color-border);
+}
+
+.price-list strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+.price {
+    flex-shrink: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+/* Sektionshuvud: rubrik + ingress till vänster, länk till höger
+   ========================================================================== */
+.section__header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 40px;
+}
+
+.link-arrow {
+    flex-shrink: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+/* Behandlingar – kort med bild i bakgrunden
+   12-kolumners rutnät: rad 1 = 5+4+3 kolumner, rad 2 = 3+4+5
+   ========================================================================== */
+.treatment-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+}
+
+.treatment-card {
+    grid-column: span 4;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    min-height: 360px;
+    overflow: hidden;
+    color: var(--color-white);
+    background-color: var(--color-dark); /* syns om bilden saknas */
+    border-radius: var(--radius);
+}
+
+.treatment-card:nth-child(1),
+.treatment-card:nth-child(6) { grid-column: span 5; }
+.treatment-card:nth-child(3),
+.treatment-card:nth-child(4) { grid-column: span 3; }
+
+/* Bilden fyller hela kortet */
+.treatment-card > img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+/* Mörkgrön toning nedifrån så att den vita texten klarar kontrastkravet */
+.treatment-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgba(20, 58, 51, 0.95) 0%, rgba(20, 58, 51, 0.6) 55%, rgba(20, 58, 51, 0.25) 100%);
+}
+
+.treatment-card__body {
+    padding: 28px;
+}
+
+.treatment-card h3 {
+    color: var(--color-white);
+}
+
+.treatment-card p {
+    max-width: 340px;
+    margin-bottom: 16px;
+    font-size: 0.9375rem;
+    color: #e6eeea;
+}
+
+.treatment-card a {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-white);
+    text-decoration: none;
+}
+
+/* Hela kortet blir klickbart via länkens ::after */
+.treatment-card a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.treatment-card:hover > img {
+    transform: scale(1.04);
+}
+
+.treatment-card:focus-within {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+/* 7. Kort – används för tjänster, nyheter och personal
+   ========================================================================== */
+.card {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    padding: 0;
+}
+
+.card p {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    color: var(--color-muted);
+}
+
+/* Kort i ett rutnät: lika höga, och sista länken trycks ner till botten */
+.grid .card {
+    display: flex;
+    flex-direction: column;
+}
+
+.grid .card > a:last-child {
+    margin-top: auto;
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    margin-bottom: 0;
+}
+
+.card__body {
+    padding: 28px;
+}
+
+.card__body a {
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
+/* 8. Formulär
+   ========================================================================== */
+form {
+    display: grid;
+    gap: 20px;
+    padding: 40px;
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 14px 16px;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--color-text);
+    border: 1.5px solid #7e8a86; /* 3:1 mot vit bakgrund (WCAG 1.4.11) */
+    border-radius: 14px;
+}
+
+input:focus,
+textarea:focus {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+    border-color: var(--color-accent);
+}
+
+textarea {
+    min-height: 150px;
+}
+
+/* 9. Footer
+   ========================================================================== */
+body > footer {
+    padding-block: 72px 40px;
+    font-size: 1rem;
+    color: #d7e3dd;
+    background-color: var(--color-dark);
+}
+
+body > footer h2 {
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-mint);
+}
+
+body > footer a {
+    color: var(--color-white);
+}
+
+footer .footer-logo {
+    width: 160px;
+    height: auto;
+}
+
+/* Fyra kolumner: logga + text, behandlingar, kliniker, kontakt */
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 40px;
+}
+
+body > footer p {
+    max-width: 240px;
+    margin-top: 16px;
+    font-size: 0.875rem;
+}
+
+body > footer h2 {
+    margin-bottom: 16px;
+}
+
+body > footer ul {
+    display: grid;
+    gap: 10px;
+    font-size: 0.875rem;
+    color: var(--color-white);
+}
+
+body > footer a {
+    text-decoration: none;
+}
+
+body > footer a:hover {
+    color: var(--color-mint);
+    text-decoration: underline;
+}
+
+/* Sociala länkar på samma rad */
+.footer-social {
+    display: flex !important;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Nedersta raden: copyright till vänster, juridiska länkar till höger */
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 64px;
+    padding-top: 24px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+body > footer .footer-bottom p {
+    max-width: none;
+    margin: 0;
+    font-size: 0.8125rem;
+}
+
+.footer-bottom ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+body > footer .footer-bottom ul {
+    font-size: 0.8125rem;
+}
+
+/* 10. Responsivt
+   ========================================================================== */
+/* Surfplatta: två kort per rad */
+@media (max-width: 1024px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .treatment-card,
+    .treatment-card:nth-child(n) {
+        grid-column: span 6;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --space: 56px;
+    }
+
+    .container,
+    .container-md {
+        padding-inline: 20px;
+    }
+
+    .nav-toggle {
+        display: block;
+    }
+
+    #main-nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background-color: var(--color-bg-light);
+        border-bottom: 1px solid var(--color-border);
+    }
+
+    #main-nav.is-open {
+        display: block;
+    }
+
+    #main-nav ul {
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 20px;
+    }
+
+    #main-nav a {
+        display: block;
+        padding-block: 16px;
+        font-size: 1.5rem;
+        font-weight: 600;
+    }
+
+    .split {
+        grid-template-columns: 1fr;
+    }
+
+    .grid-aside {
+        grid-template-columns: 1fr;
+    }
+
+    /* På mobil: innehållsförteckningen överst och utan sticky */
+    .aside-panel {
+        position: static;
+        order: -1;
+    }
+
+    .hero {
+        min-height: 0;
+        padding-block: 96px 40px;
+    }
+
+    .split--wide-right {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .clinic-list {
+        grid-template-columns: 1fr;
+    }
+
+    .price-list {
+        padding-inline: 20px;
+    }
+
+    .section__header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .treatment-card,
+    .treatment-card:nth-child(n) {
+        grid-column: 1 / -1;
+        min-height: 280px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
