@@ -16,7 +16,7 @@
 :root {
     --color-accent: #1e5248;       /* Skogsgrön – knappar och länkar */
     --color-accent-soft: #e3ece7;  /* Salvia – ytor och hover */
-    --color-dark: #143a33;         /* Djupgrön – hover, CTA, footer */
+    --color-dark: #143a33;         /* Djupgrön – hover, footer, mörka ytor */
     --color-text: #16211f;         /* Bläck – brödtext och rubriker */
     --color-muted: #4b5753;        /* Grafit – sekundär text */
     --color-bg-light: #f6f4ef;     /* Sand – sidbakgrund */
@@ -24,6 +24,7 @@
     --color-white: #ffffff;
     --color-mint: #9fc4b4;         /* Accent på mörk bakgrund */
     --color-focus: #a9532f;        /* Lera – fokusring */
+    --color-on-dark: #e6eeea;      /* Brödtext på mörk bakgrund */
 
     --font-heading: "Inter", system-ui, sans-serif;
     --font-body: "Inter", system-ui, sans-serif;
@@ -105,23 +106,26 @@ h3 {
 
 time {
     font-size: 0.875rem;
-    font-style: normal;
     color: var(--color-muted);
 }
 
-/* Liten etikett ovanför rubriker */
-.eyebrow {
-    display: block;
-    margin-bottom: 12px;
+/* Små etiketter i versaler: ovanför rubriker, i sidopanel och footer */
+.eyebrow,
+.aside-panel h3,
+body > footer h2 {
     font-size: 0.875rem;
     font-weight: 600;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+}
+
+.eyebrow {
+    display: block;
+    margin-bottom: 12px;
     color: var(--color-accent);
 }
 
 /* 3. Hjälpklasser
-   Små återanvändbara klasser
    ========================================================================== */
 /* Text som bara läses av skärmläsare */
 .visually-hidden {
@@ -129,36 +133,14 @@ time {
     width: 1px;
     height: 1px;
     overflow: hidden;
-    clip: rect(0 0 0 0);
     clip-path: inset(50%);
     white-space: nowrap;
 }
 
-/* "Hoppa till innehållet" – syns först när den får fokus */
-.skip-link {
-    position: absolute;
-    top: -100px;
-    left: 16px;
-    z-index: 100;
-    padding: 12px 20px;
-    color: var(--color-white);
-    background-color: var(--color-accent);
-    border-radius: 999px;
-}
-
-.skip-link:focus {
-    top: 16px;
-}
-
-/* Staplar innehåll i en kolumn med jämnt avstånd */
-.stack {
-    display: grid;
-    gap: 24px;
-}
-
 /* 4. Layout
    ========================================================================== */
-.container {
+.container,
+.container-md {
     max-width: 1264px;
     margin-inline: auto;
     padding-inline: 32px;
@@ -166,8 +148,6 @@ time {
 
 .container-md {
     max-width: 784px;
-    margin-inline: auto;
-    padding-inline: 32px;
 }
 
 /* --- Sektioner --- */
@@ -181,24 +161,11 @@ time {
     border-block: 1px solid var(--color-border);
 }
 
-/* Sektion med Salvia-bakgrund (t.ex. priser) */
 .section--soft {
     background-color: var(--color-accent-soft);
 }
 
-.section .intro,
-.section h1,
-.section h2,
-.section .eyebrow {
-    text-align: left;
-}
-
-.section .btn {
-    display: block;
-    width: fit-content;
-    margin: 2rem 0 0;
-}
-
+/* Rubrik och ingress till vänster, "visa fler"-länk till höger */
 .section__header {
     display: flex;
     align-items: flex-end;
@@ -222,26 +189,22 @@ time {
     gap: 32px;
 }
 
-/* Två kolumner, t.ex. text + bild eller innehåll + sidebar */
-.split {
+/* Två kolumner: .split = 2:1, --wide-right = 1:1,4, .grid-aside = text + sidopanel */
+.split,
+.grid-aside {
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 80px;
     align-items: start;
 }
 
-/* Split där högerkolumnen är bredare (text vänster, innehåll höger) */
 .split--wide-right {
     grid-template-columns: 1fr 1.4fr;
     gap: 64px;
 }
 
-/* Två spalter för textsidor: innehåll till vänster (70 %), sidopanel till höger (30 %) */
 .grid-aside {
-    display: grid;
     grid-template-columns: 7fr 3fr;
-    gap: 80px;
-    align-items: start;
 }
 
 /* 5. Knappar och länkar
@@ -261,25 +224,23 @@ time {
 }
 
 .btn:hover {
+    color: var(--color-white);
     background-color: var(--color-dark);
     border-color: var(--color-dark);
-    color: var(--color-white);
 }
 
 /* Konturknapp för mörk bakgrund */
-.btn--outline {
-    color: var(--color-white);
+.btn--outline,
+.btn--outline:hover {
     background-color: transparent;
     border-color: var(--color-white);
 }
 
 .btn--outline:hover {
-    color: var(--color-white);
     background-color: rgba(255, 255, 255, 0.14);
-    border-color: var(--color-white);
 }
 
-/* Vit knapp för mörk bakgrund (t.ex. hero) */
+/* Vit knapp för mörk bakgrund */
 .btn--light {
     color: var(--color-dark);
     background-color: var(--color-white);
@@ -299,12 +260,6 @@ time {
     border-color: var(--color-text);
 }
 
-.btn--outline-dark:hover {
-    color: var(--color-white);
-    background-color: var(--color-dark);
-    border-color: var(--color-dark);
-}
-
 /* Knappar bredvid varandra, radbryts på smala skärmar */
 .btn-group {
     display: flex;
@@ -312,13 +267,11 @@ time {
     gap: 12px;
 }
 
-/* --- Textlänk med "visa fler" --- */
-
+/* Textlänk, t.ex. "Alla behandlingar" */
 .link-more {
     flex-shrink: 0;
     font-size: 1rem;
     font-weight: 600;
-    color: var(--color-accent);
 }
 
 /* 6. Header och meny
@@ -376,25 +329,22 @@ body > header img {
     cursor: pointer;
 }
 
-/* 7. Hero
+/* 7. Hero – och gemensam grund för ytor med bild i bakgrunden
    ========================================================================== */
-.hero {
-    display: flex;
-    align-items: flex-end;
-    justify-content: flex-start;
+/* Mörk yta med text nedtill; Djupgrön syns om bilden saknas */
+.hero,
+.treatment-card {
     position: relative;
     isolation: isolate;
-    min-height: 640px;
-    padding-block: 160px 64px;
+    display: flex;
+    align-items: flex-end;
     color: var(--color-white);
-    background-color: var(--color-dark); /* syns om bilden saknas */
+    background-color: var(--color-dark);
 }
 
-.hero .container {
-    width: 100%;
-}
-
-.hero > img {
+/* Bilden fyller hela ytan */
+.hero > img,
+.treatment-card > img {
     position: absolute;
     inset: 0;
     z-index: -2;
@@ -403,13 +353,24 @@ body > header img {
     object-fit: cover;
 }
 
-/* Mörkgrön ton över bilden så att vit text klarar kontrastkravet */
-.hero::before {
+/* Mörkgrön toning över bilden så att vit text klarar kontrastkravet */
+.hero::before,
+.treatment-card::before {
     content: "";
     position: absolute;
     inset: 0;
     z-index: -1;
     background-color: rgba(20, 58, 51, 0.74);
+}
+
+.hero {
+    min-height: 95vh;
+    align-items: center;   /* centrerar innehållet vertikalt */
+    padding-block: 96px;   /* lika mycket luft upptill och nertill */
+}
+
+.hero .container {
+    width: 100%;
 }
 
 .hero h1 {
@@ -422,12 +383,8 @@ body > header img {
 
 .hero p {
     max-width: 410px;
-    margin-block: 24px 24px;
-    color: #e6eeea;
-}
-
-.hero .eyebrow {
-    color: var(--color-mint);
+    margin-block: 24px;
+    color: var(--color-on-dark);
 }
 
 /* 8. Kort
@@ -435,11 +392,32 @@ body > header img {
 /* --- Standardkort – nyheter och personal --- */
 
 .card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     background-color: var(--color-white);
     border: 1px solid var(--color-border);
     border-radius: var(--radius);
-    overflow: hidden;
-    padding: 0;
+}
+
+.card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+}
+
+/* Lika höga kort: länken längst ner trycks till botten */
+.card__body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 28px;
+}
+
+.card__body > a:last-child {
+    align-self: flex-start;
+    margin-top: auto;
+    font-weight: 600;
 }
 
 .card p {
@@ -448,33 +426,7 @@ body > header img {
     color: var(--color-muted);
 }
 
-/* Kort i ett rutnät: lika höga, och sista länken trycks ner till botten */
-.grid .card {
-    display: flex;
-    flex-direction: column;
-}
-
-.grid .card > a:last-child {
-    margin-top: auto;
-}
-
-.card img {
-    width: 100%;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    margin-bottom: 0;
-}
-
-.card__body {
-    padding: 28px;
-}
-
-.card__body a {
-    font-weight: 600;
-    color: var(--color-accent);
-}
-
-/* --- Behandlingskort – bild i bakgrunden, rad 1 = 5+4+3 kolumner, rad 2 = 3+4+5 --- */
+/* --- Behandlingskort – rad 1 = 5+4+3 kolumner, rad 2 = 3+4+5 --- */
 
 .treatment-grid {
     display: grid;
@@ -484,14 +436,8 @@ body > header img {
 
 .treatment-card {
     grid-column: span 4;
-    position: relative;
-    isolation: isolate;
-    display: flex;
-    align-items: flex-end;
     min-height: 360px;
     overflow: hidden;
-    color: var(--color-white);
-    background-color: var(--color-dark); /* syns om bilden saknas */
     border-radius: var(--radius);
 }
 
@@ -501,31 +447,21 @@ body > header img {
 .treatment-card:nth-child(3),
 .treatment-card:nth-child(4) { grid-column: span 3; }
 
-/* Bilden fyller hela kortet */
 .treatment-card > img {
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
     transition: transform 0.4s;
 }
 
-/* Mörkgrön toning nedifrån så att den vita texten klarar kontrastkravet */
+/* Toningen går nedifrån och upp i stället för jämnt */
 .treatment-card::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(to top, rgba(20, 58, 51, 0.95) 0%, rgba(20, 58, 51, 0.6) 55%, rgba(20, 58, 51, 0.25) 100%);
+    background: linear-gradient(to top, rgba(20, 58, 51, 0.95), rgba(20, 58, 51, 0.6) 55%, rgba(20, 58, 51, 0.25));
 }
 
 .treatment-card__body {
     padding: 28px;
 }
 
-.treatment-card h3 {
+.treatment-card h3,
+.treatment-card a {
     color: var(--color-white);
 }
 
@@ -533,13 +469,12 @@ body > header img {
     max-width: 340px;
     margin-bottom: 16px;
     font-size: 0.9375rem;
-    color: #e6eeea;
+    color: var(--color-on-dark);
 }
 
 .treatment-card a {
     font-size: 0.875rem;
     font-weight: 600;
-    color: var(--color-white);
     text-decoration: none;
 }
 
@@ -559,24 +494,18 @@ body > header img {
     outline-offset: 3px;
 }
 
-/* 9. Listor
+/* 9. Listor – kliniker och priser
    ========================================================================== */
-/* --- Kliniker – 2×2 klickbara kort --- */
-
 .clinic-list {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
 }
 
+/* Varje klinik är ett klickbart kort */
 .clinic-list a {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    display: block;
     padding: 24px;
-    font-size: 0.875rem;
-    color: var(--color-muted);
     text-decoration: none;
     background-color: var(--color-white);
     border: 1px solid var(--color-border);
@@ -587,8 +516,7 @@ body > header img {
     border-color: var(--color-accent);
 }
 
-/* --- Prislista – vitt kort med avdelare --- */
-
+/* Prislista – vitt kort med avdelare mellan raderna */
 .price-list {
     padding: 8px 32px;
     background-color: var(--color-white);
@@ -598,25 +526,21 @@ body > header img {
 .price-list li {
     display: flex;
     justify-content: space-between;
-    align-items: flex-start;
     gap: 16px;
     padding-block: 24px;
-    font-size: 0.875rem;
-    color: var(--color-muted);
 }
 
 .price-list li + li {
     border-top: 1px solid var(--color-border);
 }
 
-.price {
-    flex-shrink: 0;
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--color-accent);
+/* Gemensamt: liten grå text med fet rubrikrad ovanför */
+.clinic-list a,
+.price-list li {
+    font-size: 0.875rem;
+    color: var(--color-muted);
 }
 
-/* Gemensam rubrikrad i klinik- och prislistan */
 .clinic-list strong,
 .price-list strong {
     display: block;
@@ -626,10 +550,16 @@ body > header img {
     color: var(--color-text);
 }
 
+.price {
+    flex-shrink: 0;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-accent);
+}
+
 /* 10. Innehållsförteckning
-   Sidopanel på behandlings- och nyhetssidor
+   Sidopanel på behandlings- och nyhetssidor, följer med vid scroll
    ========================================================================== */
-/* Sidopanel – innehållsförteckning som följer med vid scroll */
 .aside-panel {
     position: sticky;
     top: 104px; /* headerns höjd (80px) + luft */
@@ -637,23 +567,18 @@ body > header img {
 
 .aside-panel h3 {
     margin-bottom: 12px;
-    font-size: 0.875rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
     color: var(--color-muted);
 }
 
 .aside-panel a {
     display: block;
     padding: 10px 0 10px 16px;
-    font-weight: 400;
     color: var(--color-muted);
     text-decoration: none;
     border-left: 2px solid var(--color-border);
 }
 
 .aside-panel a:hover {
-    background-color: transparent;
     color: var(--color-dark);
     border-left-color: var(--color-accent);
 }
@@ -669,10 +594,6 @@ body > header img {
     padding-block: var(--space);
     text-align: center;
     background-color: var(--color-white);
-}
-
-.cta h2 {
-    margin-bottom: 16px;
 }
 
 .cta p {
@@ -730,29 +651,24 @@ textarea {
    ========================================================================== */
 body > footer {
     padding-block: 72px 40px;
-    font-size: 1rem;
+    font-size: 0.875rem;
     color: #d7e3dd;
     background-color: var(--color-dark);
 }
 
 body > footer h2 {
-    font-size: 0.875rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--color-mint);
     margin-bottom: 16px;
+    color: var(--color-mint);
 }
 
 body > footer p {
     max-width: 240px;
     margin-top: 16px;
-    font-size: 0.875rem;
 }
 
 body > footer ul {
     display: grid;
     gap: 10px;
-    font-size: 0.875rem;
     color: var(--color-white);
 }
 
@@ -766,7 +682,7 @@ body > footer a:hover {
     text-decoration: underline;
 }
 
-footer .footer-logo {
+.footer-logo {
     width: 160px;
     height: auto;
 }
@@ -785,8 +701,6 @@ body > footer .footer-social {
     margin-top: 20px;
 }
 
-/* --- Nedersta raden --- */
-
 /* Nedersta raden: copyright till vänster, juridiska länkar till höger */
 .footer-bottom {
     display: flex;
@@ -796,23 +710,19 @@ body > footer .footer-social {
     gap: 16px;
     margin-top: 64px;
     padding-top: 24px;
+    font-size: 0.8125rem;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
-}
-
-.footer-bottom ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
 }
 
 body > footer .footer-bottom p {
     max-width: none;
     margin: 0;
-    font-size: 0.8125rem;
 }
 
 body > footer .footer-bottom ul {
-    font-size: 0.8125rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
 }
 
 /* 15. Responsivt
@@ -836,28 +746,31 @@ body > footer .footer-bottom ul {
         --space: 56px;
     }
 
-    /* Layout */
+    /* Layout: allt i en kolumn */
     .container,
     .container-md {
         padding-inline: 20px;
     }
 
     .split,
-    .grid-aside {
-        grid-template-columns: 1fr;
-    }
-
-    .split--wide-right {
+    .grid-aside,
+    .clinic-list,
+    .footer-grid {
         grid-template-columns: 1fr;
         gap: 32px;
     }
 
-    .section__header {
+    .clinic-list {
+        gap: 16px;
+    }
+
+    .section__header,
+    .footer-bottom {
         flex-direction: column;
         align-items: flex-start;
     }
 
-    /* Meny */
+    /* Meny: dold tills hamburgerknappen öppnar den */
     .nav-toggle {
         display: block;
     }
@@ -889,21 +802,15 @@ body > footer .footer-bottom ul {
         font-weight: 600;
     }
 
-    /* Hero */
     .hero {
         min-height: 0;
         padding-block: 96px 40px;
     }
 
-    /* Kort och listor */
     .treatment-card,
     .treatment-card:nth-child(n) {
         grid-column: 1 / -1;
         min-height: 280px;
-    }
-
-    .clinic-list {
-        grid-template-columns: 1fr;
     }
 
     .price-list {
@@ -914,16 +821,5 @@ body > footer .footer-bottom ul {
     .aside-panel {
         position: static;
         order: -1;
-    }
-
-    /* Footer */
-    .footer-grid {
-        grid-template-columns: 1fr;
-        gap: 32px;
-    }
-
-    .footer-bottom {
-        flex-direction: column;
-        align-items: flex-start;
     }
 }
