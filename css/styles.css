@@ -229,6 +229,12 @@ body > footer h2 {
     border-color: var(--color-dark);
 }
 
+/* Små knapp för header. */
+.btn--small {
+    padding: 10px 20px;
+    font-size: 14px;
+}
+
 /* Konturknapp för mörk bakgrund */
 .btn--outline,
 .btn--outline:hover {
