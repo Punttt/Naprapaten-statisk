@@ -584,8 +584,49 @@ body > header img {
 }
 
 /* 11. FAQ
-   Byggs med <details>/<summary> – stilar läggs till här
+   <details>/<summary> – fungerar utan JavaScript och med tangentbord
    ========================================================================== */
+.faq {
+    border-top: 1px solid var(--color-border);
+}
+
+.faq details {
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* Frågan: text till vänster, plustecken till höger */
+.faq summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-block: 24px;
+    font-weight: 600;
+    cursor: pointer;
+    list-style: none; /* tar bort webbläsarens egen pil */
+}
+
+.faq summary::-webkit-details-marker {
+    display: none; /* samma sak för Safari */
+}
+
+.faq summary::after {
+    content: "+";
+    flex-shrink: 0;
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--color-accent);
+    transition: transform 0.2s;
+}
+
+.faq details p {
+    max-width: 620px;
+    padding-bottom: 24px;
+    font-size: 1rem;
+    color: var(--color-muted);
+}
+
 
 /* 12. CTA
    Avslutande uppmaning med centrerad text och knappar
