@@ -792,6 +792,10 @@ body > footer .footer-bottom ul {
     :root {
         --space: 56px;
     }
+    .btn {
+        width: 100%;
+        text-align: center;
+    }
 
     /* Layout: allt i en kolumn */
     .container,
@@ -862,6 +866,10 @@ body > footer .footer-bottom ul {
 
     .price-list {
         padding-inline: 20px;
+    }
+    /* Boka tid-knappen i headern döljs – den finns i mobilmenyn i stället */
+    body > header .btn--small {
+        display: none;
     }
 
     /* Innehållsförteckningen överst och utan sticky */
