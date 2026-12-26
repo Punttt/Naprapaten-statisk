@@ -380,11 +380,15 @@ body > header img {
 }
 
 .hero h1 {
-    max-width: 760px;
+    max-width: 675px;
     font-size: clamp(2.6rem, 7vw, 5.25rem);
     line-height: 1;
     letter-spacing: -0.035em;
     color: var(--color-white);
+}
+
+.hero__highlight {
+    color: var(--color-mint);
 }
 
 .hero p {
@@ -849,7 +853,7 @@ body > footer .footer-bottom ul {
     #main-nav a {
         display: block;
         padding-block: 16px;
-        font-size: 1.5rem;
+        font-size: 1.2rem;
         font-weight: 600;
     }
 
